@@ -1,3 +1,14 @@
 https://gemini.google.com/app/b5921ad96c87d0a0?pli=1
 
 https://chat.deepseek.com/a/chat/s/73597613-8906-49ea-8214-bc2862436b15
+
+
+
+mongodb+srv://missionk408_db_user:Z1MWSHll6I0rhn05@cluster0.x2rdqnz.mongodb.net/
+
+
+cd C:\Users\pc\Desktop\reactNative
+npx create-expo-app@latest LiveEventsApp --template blank
+cd LiveEventsApp
+npx expo install socket.io-client
+npx expo start

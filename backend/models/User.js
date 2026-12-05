@@ -1,24 +1,14 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-const userSchema = new mongoose.Schema(
-  {
-    name: { type: String, required: [true, 'Name is required'] },
-    email: {
-      type: String,
-      required: [true, 'Email is required'],
-      unique: true,
-      lowercase: true,
-      trim: true,
-    },
-    password: {
-      type: String,
-      required: [true, 'Password is required'],
-      minlength: [6, 'Password must be at least 6 characters'],
-    },
-  },
-  { timestamps: true }
-);
+const userSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+  password: { type: String, required: true, minlength: 6 },
+  bio: { type: String, default: '' },
+  avatar: { type: String, default: '' }, // Cloudinary URL
+  savedArticles: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Article' }],
+}, { timestamps: true });
 
 // Hash password before saving (Mongoose async hook - bina next ke)
 userSchema.pre('save', async function () {
@@ -28,7 +18,7 @@ userSchema.pre('save', async function () {
 });
 
 // Compare password method
-userSchema.methods.matchPassword = async function (enteredPassword) {
+userSchema.methods.matchPassword = async function(enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
